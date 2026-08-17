@@ -194,13 +194,13 @@ export default function AboutPage() {
                   • Graduated in December 2025
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • Member and winner of AI club and its competitions, studied Machine Learning and developed AI-driven full-stack applications
+                  • I won a few competitions in AI club, studied Machine Learning, AI, full stack development, and computers in general
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
                   • My favorite classes were Operating Systems, Parallel Programming, Web Development, and Game Development
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • Worked as a Student Network Engineer where I learned the fundamentals of enterprise networking
+                  • I worked as a Network Engineer at MSU where I learned the fundamentals of enterprise networking
                 </p>
               </div>
             </Reveal>
@@ -240,7 +240,7 @@ export default function AboutPage() {
                   • Completed projects involving web development and database design
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • This was from 2020-2022, COVID-19 took away a lot of the freedom I wished I had at this college
+                  • COVID-19 took away a lot of the freedom I wished I had at this college
                 </p>
               </div>
             </Reveal>
@@ -272,13 +272,11 @@ export default function AboutPage() {
                 </h3>
               </div>
               <p className="text-gray-700 dark:text-gray-400 font-semibold">
-                Developed an AI that reduced the need for OEM planners to reference legal documents when
-                planning new locations to open dealerships. I worked in a team of 6 to create a full-stack
-                web application that analyzed Ford&apos;s Key Performance Indicators and made accurate predictions
-                where new dealerships could open legally. I created a Retrieval Augmented Generation (RAG)
-                system that embedded documents enabling us to semantically search these legal documents to retrieve accurate
-                legal information relevant to user queries. This app enabled OEM planners to get work done faster and
-                achieve a better understanding of areas of opportunity within the Ford network.
+                We streamlined the process for OEM planners by automating the decision of where to open a new dealership with AI.
+                I worked in a team of 6 to create a web application that analyzed Ford&apos;s KPIs and made accurate predictions
+                where new dealerships could open legally. My role was to create a Retrieval Augmented Generation (RAG)
+                system that semantically searched legal documents to retrieve accurate legal information.
+                The app enabled OEM planners to quickly identify new areas of opportunity within Michigan.
               </p>
             </Reveal>
 
@@ -290,9 +288,9 @@ export default function AboutPage() {
               <p className="text-gray-700 dark:text-gray-400 font-semibold mb-4">
                 My personal blog and site, which I built with Next.js, Tailwind,
                 and Typescript. Enables users to write free-form blogs, comment, like, and view their
-                analytics of all posts associated with their user id. I am using Supabase as a relational database
-                to store relations and information about each user, as well as their buckets to store user uploads.
-                I used Google Cloud Console to expose the site so the pages would appear on Google search results.
+                analytics of all posts associated with their account. I am using Supabase
+                to store realtions about customer information, and utilizing blob storage here.
+                I optimized the site for SEO using best practices and Google Cloud Console.
               </p>
               <Link
                 href="/blog"
@@ -309,8 +307,8 @@ export default function AboutPage() {
               </h3>
               <p className="text-gray-700 dark:text-gray-400 font-semibold mb-4">
                 LSTM + sentiment model that ingested Bloomberg news articles for the day
-                and attempted to predict the future price movements. I worked on the LSTM model, which
-                used Pytorch and I also scraped all the article data and turned them into sentiment scores.
+                and predicted future price movements. I used PyTorch to train and learn how to create a real machine learning algorithm.
+                Then I wrote scripts to scrape historic stock information and used that to train and iterative on the model.
               </p>
               <Link
                 href="https://github.com/MSU-AI/investment-ai"
