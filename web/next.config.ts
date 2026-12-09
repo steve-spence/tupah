@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   transpilePackages: ['next-mdx-remote', 'three'],
 
+  experimental: {
+    agentUpgrade: 'security',
+  },
+
   images: {
     qualities: [75, 95],
     remotePatterns: [
