@@ -3,7 +3,6 @@
 import React from "react";
 import { motion } from "motion/react";
 import { Header } from "@/components/Header/Header";
-import { DrawOnLogo } from "@/components/DrawOnLogo/DrawOnLogo";
 import { SpaceScene } from "@/components/SpaceScene/SpaceScene";
 import Image from "next/image";
 import Link from "next/link";
@@ -99,64 +98,63 @@ export default function AboutPage() {
           <Header data={{ title: "Steven Spencer", subtext: "About me", showLinks: false }} />
         </section>
 
-        {/* Hero */}
+        {/* Hero: city backdrop, text over a dark gradient so it stays readable in both themes */}
         <section className="w-full px-6 py-16 md:py-24">
-          <Reveal className={`mx-auto w-full max-w-[90rem] p-6 sm:p-10 md:p-14 ${panelClassName}`} style={panelGridStyle}>
-            <AmbientGlow className="-top-24 -right-16 h-72 w-72" duration="18s" />
+          <Reveal className="relative mx-auto h-[28rem] w-full max-w-[90rem] overflow-hidden rounded-3xl border border-black/10 dark:border-white/10 md:h-[36rem]">
+            <Image
+              src="/pictures/retro-anime-city.webp"
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1440px) 1440px, 100vw"
+              className="object-cover object-[center_30%]"
+            />
+            <div aria-hidden className="absolute inset-0 bg-linear-to-t from-black/85 via-black/40 to-black/10" />
 
-            <div className="relative flex flex-col md:flex-row-reverse items-center justify-center gap-10 md:gap-16">
-              <DrawOnLogo
-                src="/pictures/beach-headshot-outline.svg"
-                label="Steven Spencer"
-                className="w-56 sm:w-64 shrink-0"
-                colorClassName="text-gray-900 dark:text-white"
-              />
-              <div className="min-h-[1.5em] text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white text-center md:text-left">
-                <Typewriter
-                  onInit={(typewriter) => {
-                    typewriter
-                      .pauseFor(2500)
-                      .typeString("Hi, I'm Steven.")
-                      .pauseFor(2500) // show full text for 2.5s
-                      .deleteAll() // wipe it
-                      .typeString("I build software solutions.")
-                      .pauseFor(2500)
-                      .deleteAll()
-                      .typeString("Let's talk.")
-                      .pauseFor(2500)
-                      .start(); // kick off the loop
-                  }}
-                  options={{
-                    loop: true,
-                    delay: 50,
-                    deleteSpeed: 25,
-                  }}
-                />
-              </div>
+            <div className="relative flex h-full flex-col justify-end gap-3 p-8 sm:p-12 md:p-16">
+              <h2 className="min-h-[1.2em] text-4xl font-bold text-white sm:text-5xl md:text-6xl">
+                <span className="sr-only">Steven Spencer</span>
+                <span aria-hidden>
+                  <Typewriter
+                    onInit={(typewriter) => {
+                      typewriter
+                        .typeString("Steven Spencer")
+                        .pauseFor(2500)
+                        .deleteAll()
+                        .typeString("Steve Spencer")
+                        .pauseFor(2500)
+                        .deleteAll()
+                        .start();
+                    }}
+                    options={{ loop: true, delay: 70, deleteSpeed: 35 }}
+                  />
+                </span>
+              </h2>
+              <p className="max-w-xl text-lg text-gray-200 sm:text-xl">
+                Software developer.
+                I make AI automations, develop mobile and web apps, train ML models, and I make games sometimes.
+              </p>
             </div>
           </Reveal>
         </section>
 
-        {/* Who I Am */}
+        {/* About */}
         <section className="w-full px-6 pb-16 md:pb-24">
-          <Reveal className={`mx-auto w-full max-w-4xl p-8 sm:p-12 text-center ${panelClassName}`} style={panelGridStyle}>
+          <Reveal className={`mx-auto w-full max-w-4xl p-8 sm:p-12 ${panelClassName}`} style={panelGridStyle}>
             <AmbientGlow className="-bottom-20 -left-16 h-56 w-56" duration="14s" />
 
             <div className="relative flex flex-col gap-5">
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                Who I Am
+                About
               </h2>
-              <p className="text-gray-700 dark:text-gray-300 font-semibold leading-relaxed">
-                I&apos;m a new Computer Science graduate from Michigan State University.
-                I have a background in web development, networking, game development and video editing.
-                I was working as a student network engineer at MSU where I learned core networking concepts.
-                After graduating University, I&apos;ve found my passion lies in web development and entrepreneurship.
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                I graduated from Michigan State where I worked as a Network Engineer, and moved to work for Meijer
+                as a contractor. I developed an agent harness for support incidents. My objective has been
+                improving mean time to resovle for support incidents while keeping usage low.
               </p>
-              <p className="text-gray-700 dark:text-gray-300 font-semibold leading-relaxed">
-                Outside of code, I play guitar, dabble in game development,
-                and I like reading. I&apos;ve been building this blogging website,
-                working on a game called <i>Witchpaw</i>, and editing videos.
-                I&apos;m always learning and staying curious to improve myself and my skills.
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                In my free time I mostly work on personal projects involving coding projects, editing videos,
+                and creating game assets (3D models of objects). I also like reading, playing guitar, and staying healthy.
               </p>
             </div>
           </Reveal>
@@ -185,24 +183,24 @@ export default function AboutPage() {
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                     Michigan State University
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400">2022 - 2025</p>
+                  <p className="text-gray-600 dark:text-gray-400">2022 – 2025</p>
                 </div>
               </div>
               <div className="space-y-2">
                 <p className="text-gray-800 dark:text-gray-200 font-semibold">
-                  Baccalaureate in Computer Science
+                  B.S. in Computer Science
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • Graduated in December 2025
+                  • Graduated December 2025
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • I won a few competitions in AI club, studied Machine Learning, AI, full stack development, and computers in general
+                  • Coursework in machine learning, AI, and full-stack development; won a few AI Club competitions
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • My favorite classes were Operating Systems, Parallel Programming, Web Development, and Game Development
+                  • Favorite classes: Operating Systems, Parallel Programming, Web Development, Game Development
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • I worked as a Network Engineer at MSU where I learned the fundamentals of enterprise networking
+                  • Worked as a student network engineer at MSU
                 </p>
               </div>
             </Reveal>
@@ -222,7 +220,7 @@ export default function AboutPage() {
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                     Delta College
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400">2020 - 2022</p>
+                  <p className="text-gray-600 dark:text-gray-400">2020 – 2022</p>
                 </div>
               </div>
               <div className="space-y-2">
@@ -230,19 +228,16 @@ export default function AboutPage() {
                   Associate&apos;s in Computer Programming
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • Graduated in May 2022
+                  • Graduated May 2022
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • Developed full-stack applications using Java, SQL, and Node.js
+                  • Full-stack applications in Java, SQL, and Node.js
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • Learned object-oriented programming / data structures and algorithms
+                  • Object-oriented programming, data structures, and algorithms
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  • Completed projects involving web development and database design
-                </p>
-                <p className="text-gray-700 dark:text-gray-300">
-                  • COVID-19 took away a lot of the freedom I wished I had at this college
+                  • Web development and database design projects
                 </p>
               </div>
             </Reveal>
@@ -270,47 +265,45 @@ export default function AboutPage() {
                   />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                  Generating Mapping Insights Using AI
+                  Dealership Site Planning with AI
                 </h3>
               </div>
-              <p className="text-gray-700 dark:text-gray-400 font-semibold">
-                We streamlined the process for OEM planners by automating the decision of where to open a new dealership with AI.
-                I worked in a team of 6 to create a web application that analyzed Ford&apos;s KPIs and made accurate predictions
-                where new dealerships could open legally. My role was to create a Retrieval Augmented Generation (RAG)
-                system that semantically searched legal documents to retrieve accurate legal information.
-                The app enabled OEM planners to quickly identify new areas of opportunity within Michigan.
+              <p className="text-gray-700 dark:text-gray-400">
+                A team of six of us built a web app for Urban Science that helps OEM planners decide
+                where a new dealership could open. It analyzed Ford&apos;s KPIs to find promising
+                areas in Michigan and checked them against state law. I built the retrieval-augmented
+                generation (RAG) part, which searches the relevant legal documents and pulls out what
+                applies to a given location.
               </p>
             </Reveal>
 
             {/* Blog Portfolio */}
             <Reveal className={`${cardClassName} p-6`}>
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                <BookOpenText className="inline-block text-amber-400 mr-1" /> Blog &amp; Portfolio
+                <BookOpenText className="inline-block text-amber-400 mr-1" /> This site
               </h3>
-              <p className="text-gray-700 dark:text-gray-400 font-semibold mb-4">
-                My personal blog and site, which I built with Next.js, Tailwind,
-                and Typescript. Enables users to write free-form blogs, comment, like, and view their
-                analytics of all posts associated with their account. I am using Supabase
-                to store realtions about customer information, and utilizing blob storage here.
-                I optimized the site for SEO using best practices and Google Cloud Console.
+              <p className="text-gray-700 dark:text-gray-400 mb-4">
+                A blogging platform built with Next.js, TypeScript, and Tailwind. Users can write
+                posts, comment, like, and see analytics for their own posts. Data and image storage
+                are on Supabase.
               </p>
               <Link
                 href="/blog"
                 className="text-[#1272CC] dark:text-[#9379cc] hover:underline"
               >
-                View blog →
+                Read the blog →
               </Link>
             </Reveal>
 
             {/* FoxStocks */}
             <Reveal className={`${cardClassName} p-6`}>
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                <ChartSpline className="inline-block text-red-300 mr-1" /> AI Stock Prediction
+                <ChartSpline className="inline-block text-red-300 mr-1" /> Stock prediction
               </h3>
-              <p className="text-gray-700 dark:text-gray-400 font-semibold mb-4">
-                LSTM + sentiment model that ingested Bloomberg news articles for the day
-                and predicted future price movements. I used PyTorch to train and learn how to create a real machine learning algorithm.
-                Then I wrote scripts to scrape historic stock information and used that to train and iterative on the model.
+              <p className="text-gray-700 dark:text-gray-400 mb-4">
+                An LSTM in PyTorch combined with sentiment from the day&apos;s Bloomberg articles to
+                predict price movements. I wrote the scrapers for historical price data and used it
+                to train and iterate on the model.
               </p>
               <Link
                 href="https://github.com/MSU-AI/investment-ai"
@@ -318,28 +311,19 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className="text-[#1272CC] dark:text-[#9379cc] hover:underline"
               >
-                View on GitHub →
+                GitHub →
               </Link>
             </Reveal>
 
             {/* Music AI */}
             <Reveal className={`${cardClassName} p-6`}>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-                <Music className="inline-block text-blue-400 mr-1" /> Music AI Assistant
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                <Music className="inline-block text-blue-400 mr-1" /> Music assistant
               </h3>
-              <p className="text-gray-700 dark:text-gray-400 font-semibold mb-4">
-                Digital Audio Workstation (DAW) simplified! Ambitious project that aims to
-                take human humming and beatboxing and convert it into real notes you can
-                move around and play with.
+              <p className="text-gray-700 dark:text-gray-400 mb-4">
+                A stripped-down digital audio workstation that turns humming and beatboxing into
+                notes you can edit and play back. Still in progress.
               </p>
-              <Link
-                href="https://github.com/MSU-AI/investment-ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#1272CC] dark:text-[#9379cc] hover:underline"
-              >
-                View on GitHub →
-              </Link>
             </Reveal>
 
             {/* Witchpaw */}
@@ -347,16 +331,17 @@ export default function AboutPage() {
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 <WandSparkles className="inline-block text-green-600 mr-1" /> Witchpaw
               </h3>
-              <p className="text-gray-700 dark:text-gray-400 font-semibold mb-4">
-                A magic-focused indie game where you play as a raccoon wizard.
-                Built in Unity, inspired by Soulslike aesthetics. This is not public yet,
-                but I have some small projects I built on Itch.io (Metroid Recreation!).
+              <p className="text-gray-700 dark:text-gray-400 mb-4">
+                A Unity game about a raccoon wizard, with Soulslike influences. It isn&apos;t public
+                yet; smaller games I&apos;ve made are on itch.io.
               </p>
               <Link
                 href="https://seaharpy.itch.io/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-[#1272CC] dark:text-[#9379cc] hover:underline"
               >
-                Learn more →
+                itch.io →
               </Link>
             </Reveal>
           </div>
@@ -365,17 +350,13 @@ export default function AboutPage() {
         {/* Skills */}
         <section className="w-full px-6 pb-16 md:pb-24">
           <Reveal className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-              What can I work in?
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+              Tools
             </h2>
-            <p className="text-gray-700 dark:text-gray-300 max-w-2xl">
-              I am happy to learn a new language or API, I actually like what I do (shocker!).
-              These are some of the technologies I&apos;ve learned to use on my own.
-            </p>
             <ul className="mt-2 grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-6">
-              {skills.map((proj, i) => (
+              {skills.map((proj) => (
                 <li
-                  key={i}
+                  key={proj.subscript}
                   className={`${cardClassName} px-4 py-3 transition-transform hover:scale-110`}
                 >
                   <ProjectIcon project_props={proj} />
@@ -385,93 +366,50 @@ export default function AboutPage() {
           </Reveal>
         </section>
 
-        {/* Let's Build */}
-        <section className="w-full px-6 pb-16 md:pb-24">
+        {/* Contact */}
+        <section className="w-full px-6 pb-24">
           <Reveal className={`mx-auto w-full max-w-4xl p-10 sm:p-14 text-center ${panelClassName}`} style={panelGridStyle}>
             <AmbientGlow className="-top-16 -left-20 h-64 w-64" duration="20s" />
 
             <div className="relative flex flex-col items-center gap-4">
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                Let&apos;s build{" "}
-                <span className="text-transparent bg-clip-text bg-linear-to-r from-[#1272CC] to-[#5994cc] dark:from-[#b79bf3] dark:to-[#9379cc]">
-                  together.
-                </span>
+                Contact
               </h2>
-              <p className="max-w-2xl text-gray-700 dark:text-gray-300 font-semibold">
-                Whether it&apos;s an idea for a website, a new startup, or contract work,
-                I&apos;m always open to new projects or jobs. I&apos;ve been working with AI/ML
-                and building full-stack applications for about a year now.
-                If you think we could build out your idea, let me know! We can make it happen.
+              <p className="max-w-2xl text-gray-700 dark:text-gray-300">
+                I&apos;m open to full-time roles and contract work. Email is the best way to reach me.
               </p>
               <a
                 href={`mailto:${environment.person_email}`}
-                className="mt-2 px-8 py-3 text-lg font-semibold rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 text-white bg-linear-to-r from-[#1272CC] to-[#5994cc] dark:from-[#9379cc] dark:to-[#562e9b]"
+                className="mt-2 px-8 py-3 text-lg font-semibold rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 text-white bg-linear-to-r from-[#1272CC] to-[#5994cc] dark:from-[#9379cc] dark:to-[#562e9b]"
               >
-                Contact Me
+                Email me
               </a>
-            </div>
-          </Reveal>
-        </section>
 
-        {/* Connect */}
-        <section className="w-full px-6 pb-24">
-          <Reveal className={`mx-auto w-full max-w-4xl p-10 text-center ${panelClassName}`} style={panelGridStyle}>
-            <h2 className="relative text-3xl font-bold text-gray-900 dark:text-white mb-8">
-              Connect with Me!
-            </h2>
+              <div className="mt-6 flex flex-wrap justify-center items-center gap-10">
+                <Link
+                  href="https://github.com/steve-spence"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col items-center gap-2 hover:scale-105 transition-transform"
+                >
+                  <div className="relative w-10 h-10">
+                    <Image className="select-none" fill src="/icons/github-logo.svg" alt="" />
+                  </div>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">GitHub</span>
+                </Link>
 
-            <div className="relative flex flex-wrap justify-center items-center gap-10">
-              {/* GitHub */}
-              <Link
-                href="https://github.com/steve-spence"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 hover:scale-105 transition-transform"
-              >
-                <div className="relative w-12 h-12">
-                  <Image
-                    className="select-none"
-                    fill
-                    src="/icons/github-logo.svg"
-                    alt="GitHub"
-                  />
-                </div>
-                <span className="text-sm text-gray-700 dark:text-gray-300">Github</span>
-              </Link>
-
-              {/* LinkedIn */}
-              <Link
-                href="https://linkedin.com/in/stevenallenspencer"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 hover:scale-105 transition-transform"
-              >
-                <div className="relative w-12 h-12">
-                  <Image
-                    className="select-none"
-                    fill
-                    src="/icons/linkedin-logo.svg"
-                    alt="LinkedIn"
-                  />
-                </div>
-                <span className="text-sm text-gray-700 dark:text-gray-300">Linkedin</span>
-              </Link>
-
-              {/* Email */}
-              <Link
-                href="mailto:stevenistotallyawesome@gmail.com"
-                className="flex flex-col items-center gap-2 hover:scale-105 transition-transform"
-              >
-                <div className="relative w-12 h-12">
-                  <Image
-                    className="select-none"
-                    fill
-                    src="/icons/email-logo.svg"
-                    alt="Email"
-                  />
-                </div>
-                <span className="text-sm text-gray-700 dark:text-gray-300">Email</span>
-              </Link>
+                <Link
+                  href="https://linkedin.com/in/stevenallenspencer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col items-center gap-2 hover:scale-105 transition-transform"
+                >
+                  <div className="relative w-10 h-10">
+                    <Image className="select-none" fill src="/icons/linkedin-logo.svg" alt="" />
+                  </div>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">LinkedIn</span>
+                </Link>
+              </div>
             </div>
           </Reveal>
         </section>
