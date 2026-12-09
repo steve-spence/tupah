@@ -3,6 +3,8 @@
 import React from "react";
 import { motion } from "motion/react";
 import { Header } from "@/components/Header/Header";
+import { DrawOnLogo } from "@/components/DrawOnLogo/DrawOnLogo";
+import { SpaceScene } from "@/components/SpaceScene/SpaceScene";
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -79,15 +81,17 @@ const skills = [
 export default function AboutPage() {
   return (
     <>
-      {/* Background — CSS grid, pinned behind everything, matches the home page */}
+      {/* Background, pinned behind everything. Light: CSS grid, matches the home page.
+          Dark: the space scene (the page text is light-on-dark there, so it reads fine over stars). */}
       <div
-        className="fixed inset-0 -z-10 bg-white dark:bg-[#121212] [--grid-line:rgba(0,0,0,0.06)] dark:[--grid-line:rgba(255,255,255,0.07)]"
+        className="fixed inset-0 -z-10 bg-white dark:hidden [--grid-line:rgba(0,0,0,0.06)]"
         style={{
           backgroundImage:
             "linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />
+      <SpaceScene className="-z-10 hidden bg-black dark:block" />
 
       <div className="flex flex-col bg-white dark:bg-transparent transition-colors duration-300">
         {/* Header */}
@@ -101,14 +105,12 @@ export default function AboutPage() {
             <AmbientGlow className="-top-24 -right-16 h-72 w-72" duration="18s" />
 
             <div className="relative flex flex-col md:flex-row-reverse items-center justify-center gap-10 md:gap-16">
-              <div className="relative w-56 sm:w-64 aspect-3/4 shrink-0 rounded-3xl overflow-hidden ring-2 ring-[#1272CC]/20 dark:ring-[#9379cc]/20">
-                <Image
-                  className="object-cover"
-                  src="/pictures/good_pic.jpg"
-                  alt="Steven Spencer"
-                  fill
-                />
-              </div>
+              <DrawOnLogo
+                src="/pictures/beach-headshot-outline.svg"
+                label="Steven Spencer"
+                className="w-56 sm:w-64 shrink-0"
+                colorClassName="text-gray-900 dark:text-white"
+              />
               <div className="min-h-[1.5em] text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white text-center md:text-left">
                 <Typewriter
                   onInit={(typewriter) => {
