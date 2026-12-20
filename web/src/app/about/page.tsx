@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Header } from "@/components/Header/Header";
 import { SpaceScene } from "@/components/SpaceScene/SpaceScene";
 import Image from "next/image";
@@ -35,6 +35,50 @@ function Reveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+// Word-by-word text reveal: each word rises a few pixels and fades in, staggered.
+function RevealText({
+  children,
+  as = "p",
+  className,
+  delay = 0,
+}: {
+  children: string;
+  as?: "p" | "h2";
+  className?: string;
+  delay?: number;
+}) {
+  const reduce = useReducedMotion();
+  const Tag = motion[as];
+  const words = children.split(/\s+/).filter(Boolean);
+  return (
+    <Tag
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ staggerChildren: reduce ? 0 : 0.025, delayChildren: delay }}
+    >
+      <span className="sr-only">{children}</span>
+      <span aria-hidden>
+        {words.map((w, i) => (
+          <motion.span
+            key={i}
+            className="inline-block"
+            variants={{
+              hidden: reduce ? { opacity: 0 } : { opacity: 0, y: "0.5em" },
+              show: { opacity: 1, y: 0 },
+            }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {w}
+            {i < words.length - 1 ? "\u00A0" : ""}
+          </motion.span>
+        ))}
+      </span>
+    </Tag>
   );
 }
 
@@ -130,42 +174,28 @@ export default function AboutPage() {
                   />
                 </span>
               </h2>
-              <p className="max-w-xl text-lg text-gray-200 sm:text-xl">
-                Software developer.
-                I make AI automations, develop mobile and web apps, train ML models, and I make games sometimes.
-              </p>
+              <RevealText as="p" className="max-w-xl text-lg text-gray-200 sm:text-xl">{"Software engineer specializing in AI automation and full-stack development. I build AI agents, web and mobile applications, and machine learning models."}</RevealText>
             </div>
           </Reveal>
         </section>
 
         {/* About */}
-        <section className="w-full px-6 pb-16 md:pb-24">
+        <section className="w-full px-6 pb-6 md:pb-10">
           <Reveal className={`mx-auto w-full max-w-4xl p-8 sm:p-12 ${panelClassName}`} style={panelGridStyle}>
             <AmbientGlow className="-bottom-20 -left-16 h-56 w-56" duration="14s" />
 
             <div className="relative flex flex-col gap-5">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                About
-              </h2>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                I graduated from Michigan State where I worked as a Network Engineer, and moved to work for Meijer
-                as a contractor. I developed an agent harness for support incidents. My objective has been
-                improving mean time to resovle for support incidents while keeping usage low.
-              </p>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                In my free time I mostly work on personal projects involving coding projects, editing videos,
-                and creating game assets (3D models of objects). I also like reading, playing guitar, and staying healthy.
-              </p>
+              <RevealText as="h2" className="text-3xl font-bold text-gray-900 dark:text-white">{"About"}</RevealText>
+              <RevealText as="p" className="text-gray-700 dark:text-gray-300 leading-relaxed">{"I graduated from Michigan State University with a B.S. in Computer Science, where I also worked as a student network engineer. I now work as a contractor at Meijer, where I built an agent harness for support incidents. It cut the number of incidents teams had to review by 20% and reduced time to resolution by over 25%, while keeping usage costs low."}</RevealText>
+              <RevealText as="p" className="text-gray-700 dark:text-gray-300 leading-relaxed">{"Outside of work, I build personal software projects, edit videos, and create 3D assets for games. I also enjoy reading, playing guitar, and staying healthy."}</RevealText>
             </div>
           </Reveal>
         </section>
 
         {/* Education */}
-        <section className="w-full px-6 pb-16 md:pb-24">
+        <section className="w-full px-6 pb-6 md:pb-10">
           <Reveal className="mx-auto mb-10 max-w-4xl text-center">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-              Education
-            </h2>
+            <RevealText as="h2" className="text-3xl font-bold text-gray-900 dark:text-white">{"Education"}</RevealText>
           </Reveal>
           <div className="mx-auto grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-2">
             {/* MSU Card */}
@@ -183,25 +213,15 @@ export default function AboutPage() {
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                     Michigan State University
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400">2022 – 2025</p>
+                  <p className="text-gray-600 dark:text-gray-400">{"2022 \u2013 2025"}</p>
                 </div>
               </div>
               <div className="space-y-2">
-                <p className="text-gray-800 dark:text-gray-200 font-semibold">
-                  B.S. in Computer Science
-                </p>
-                <p className="text-gray-700 dark:text-gray-300">
-                  • Graduated December 2025
-                </p>
-                <p className="text-gray-700 dark:text-gray-300">
-                  • Coursework in machine learning, AI, and full-stack development; won a few AI Club competitions
-                </p>
-                <p className="text-gray-700 dark:text-gray-300">
-                  • Favorite classes: Operating Systems, Parallel Programming, Web Development, Game Development
-                </p>
-                <p className="text-gray-700 dark:text-gray-300">
-                  • Worked as a student network engineer at MSU
-                </p>
+                <p className="text-gray-800 dark:text-gray-200 font-semibold">{"B.S. in Computer Science"}</p>
+                <p className="text-gray-700 dark:text-gray-300">{"\u2022 Graduated December 2025"}</p>
+                <p className="text-gray-700 dark:text-gray-300">{"\u2022 Coursework in machine learning, AI, and full-stack development; won a few AI Club competitions"}</p>
+                <p className="text-gray-700 dark:text-gray-300">{"\u2022 Favorite classes: Operating Systems, Parallel Programming, Web Development, Game Development"}</p>
+                <p className="text-gray-700 dark:text-gray-300">{"\u2022 Worked as a student network engineer at MSU"}</p>
               </div>
             </Reveal>
 
@@ -220,36 +240,24 @@ export default function AboutPage() {
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                     Delta College
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400">2020 – 2022</p>
+                  <p className="text-gray-600 dark:text-gray-400">{"2020 \u2013 2022"}</p>
                 </div>
               </div>
               <div className="space-y-2">
-                <p className="text-gray-800 dark:text-gray-200 font-semibold">
-                  Associate&apos;s in Computer Programming
-                </p>
-                <p className="text-gray-700 dark:text-gray-300">
-                  • Graduated May 2022
-                </p>
-                <p className="text-gray-700 dark:text-gray-300">
-                  • Full-stack applications in Java, SQL, and Node.js
-                </p>
-                <p className="text-gray-700 dark:text-gray-300">
-                  • Object-oriented programming, data structures, and algorithms
-                </p>
-                <p className="text-gray-700 dark:text-gray-300">
-                  • Web development and database design projects
-                </p>
+                <p className="text-gray-800 dark:text-gray-200 font-semibold">{"Associate's in Computer Programming"}</p>
+                <p className="text-gray-700 dark:text-gray-300">{"\u2022 Graduated May 2022"}</p>
+                <p className="text-gray-700 dark:text-gray-300">{"\u2022 Full-stack applications in Java, SQL, and Node.js"}</p>
+                <p className="text-gray-700 dark:text-gray-300">{"\u2022 Object-oriented programming, data structures, and algorithms"}</p>
+                <p className="text-gray-700 dark:text-gray-300">{"\u2022 Web development and database design projects"}</p>
               </div>
             </Reveal>
           </div>
         </section>
 
         {/* Projects */}
-        <section className="w-full px-6 pb-16 md:pb-24">
+        <section className="w-full px-6 pb-6 md:pb-10">
           <Reveal className="mx-auto mb-10 max-w-6xl text-center">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-              Projects
-            </h2>
+            <RevealText as="h2" className="text-3xl font-bold text-gray-900 dark:text-white">{"Projects"}</RevealText>
           </Reveal>
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {/* Urban Science */}
@@ -268,13 +276,7 @@ export default function AboutPage() {
                   Dealership Site Planning with AI
                 </h3>
               </div>
-              <p className="text-gray-700 dark:text-gray-400">
-                A team of six of us built a web app for Urban Science that helps OEM planners decide
-                where a new dealership could open. It analyzed Ford&apos;s KPIs to find promising
-                areas in Michigan and checked them against state law. I built the retrieval-augmented
-                generation (RAG) part, which searches the relevant legal documents and pulls out what
-                applies to a given location.
-              </p>
+              <p className="text-gray-700 dark:text-gray-400">{"A team of six of us built a web app for Urban Science that helps OEM planners decide where a new dealership could open. It analyzed Ford's KPIs to find promising areas in Michigan and checked them against state law. I built the retrieval-augmented generation (RAG) part, which searches the relevant legal documents and pulls out what applies to a given location."}</p>
             </Reveal>
 
             {/* Blog Portfolio */}
@@ -282,11 +284,7 @@ export default function AboutPage() {
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 <BookOpenText className="inline-block text-amber-400 mr-1" /> This site
               </h3>
-              <p className="text-gray-700 dark:text-gray-400 mb-4">
-                A blogging platform built with Next.js, TypeScript, and Tailwind. Users can write
-                posts, comment, like, and see analytics for their own posts. Data and image storage
-                are on Supabase.
-              </p>
+              <p className="text-gray-700 dark:text-gray-400 mb-4">{"A blogging platform built with Next.js, TypeScript, and Tailwind. Users can write posts, comment, like, and see analytics for their own posts. Data and image storage are on Supabase."}</p>
               <Link
                 href="/blog"
                 className="text-[#1272CC] dark:text-[#9379cc] hover:underline"
@@ -300,11 +298,7 @@ export default function AboutPage() {
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 <ChartSpline className="inline-block text-red-300 mr-1" /> Stock prediction
               </h3>
-              <p className="text-gray-700 dark:text-gray-400 mb-4">
-                An LSTM in PyTorch combined with sentiment from the day&apos;s Bloomberg articles to
-                predict price movements. I wrote the scrapers for historical price data and used it
-                to train and iterate on the model.
-              </p>
+              <p className="text-gray-700 dark:text-gray-400 mb-4">{"An LSTM in PyTorch combined with sentiment from the day's Bloomberg articles to predict price movements. I wrote the scrapers for historical price data and used it to train and iterate on the model."}</p>
               <Link
                 href="https://github.com/MSU-AI/investment-ai"
                 target="_blank"
@@ -320,10 +314,7 @@ export default function AboutPage() {
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 <Music className="inline-block text-blue-400 mr-1" /> Music assistant
               </h3>
-              <p className="text-gray-700 dark:text-gray-400 mb-4">
-                A stripped-down digital audio workstation that turns humming and beatboxing into
-                notes you can edit and play back. Still in progress.
-              </p>
+              <p className="text-gray-700 dark:text-gray-400 mb-4">{"A stripped-down digital audio workstation that turns humming and beatboxing into notes you can edit and play back. Still in progress."}</p>
             </Reveal>
 
             {/* Witchpaw */}
@@ -331,10 +322,7 @@ export default function AboutPage() {
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 <WandSparkles className="inline-block text-green-600 mr-1" /> Witchpaw
               </h3>
-              <p className="text-gray-700 dark:text-gray-400 mb-4">
-                A Unity game about a raccoon wizard, with Soulslike influences. It isn&apos;t public
-                yet; smaller games I&apos;ve made are on itch.io.
-              </p>
+              <p className="text-gray-700 dark:text-gray-400 mb-4">{"A Unity game about a raccoon wizard, with Soulslike influences. It isn't public yet; smaller games I've made are on itch.io."}</p>
               <Link
                 href="https://seaharpy.itch.io/"
                 target="_blank"
@@ -348,11 +336,9 @@ export default function AboutPage() {
         </section>
 
         {/* Skills */}
-        <section className="w-full px-6 pb-16 md:pb-24">
+        <section className="w-full px-6 pb-8 md:pb-10">
           <Reveal className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-              Tools
-            </h2>
+            <RevealText as="h2" className="text-3xl font-bold text-gray-900 dark:text-white">{"Tools"}</RevealText>
             <ul className="mt-2 grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-6">
               {skills.map((proj) => (
                 <li
@@ -367,47 +353,38 @@ export default function AboutPage() {
         </section>
 
         {/* Contact */}
-        <section className="w-full px-6 pb-24">
-          <Reveal className={`mx-auto w-full max-w-4xl p-10 sm:p-14 text-center ${panelClassName}`} style={panelGridStyle}>
+        <section className="w-full px-6 pb-8">
+          <Reveal className={`mx-auto w-full max-w-4xl p-6 sm:p-8 text-center ${panelClassName}`} style={panelGridStyle}>
             <AmbientGlow className="-top-16 -left-20 h-64 w-64" duration="20s" />
 
-            <div className="relative flex flex-col items-center gap-4">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                Contact
-              </h2>
-              <p className="max-w-2xl text-gray-700 dark:text-gray-300">
-                I&apos;m open to full-time roles and contract work. Email is the best way to reach me.
-              </p>
-              <a
-                href={`mailto:${environment.person_email}`}
-                className="mt-2 px-8 py-3 text-lg font-semibold rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 text-white bg-linear-to-r from-[#1272CC] to-[#5994cc] dark:from-[#9379cc] dark:to-[#562e9b]"
-              >
-                Email me
-              </a>
+            <div className="relative flex flex-col items-center gap-3">
+              <RevealText as="h2" className="text-2xl font-bold text-gray-900 dark:text-white">{"Contact"}</RevealText>
+              <RevealText as="p" className="max-w-2xl text-sm text-gray-700 dark:text-gray-300">{"I'm open to contract work. Email is the best way to reach me."}</RevealText>
 
-              <div className="mt-6 flex flex-wrap justify-center items-center gap-10">
+              <div className="flex flex-wrap justify-center items-center gap-3">
+                <a
+                  href={`mailto:${environment.person_email}`}
+                  className="px-4 py-1.5 text-sm font-medium rounded-full border border-[#1272CC]/60 dark:border-[#9379cc]/60 text-[#1272CC] dark:text-[#9379cc] hover:bg-[#1272CC]/10 dark:hover:bg-[#9379cc]/15 transition-colors"
+                >
+                  Email me
+                </a>
                 <Link
                   href="https://github.com/steve-spence"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex flex-col items-center gap-2 hover:scale-105 transition-transform"
+                  aria-label="GitHub"
+                  className="relative h-7 w-7 hover:scale-110 transition-transform"
                 >
-                  <div className="relative w-10 h-10">
-                    <Image className="select-none" fill src="/icons/github-logo.svg" alt="" />
-                  </div>
-                  <span className="text-sm text-gray-700 dark:text-gray-300">GitHub</span>
+                  <Image className="select-none" fill src="/icons/github-logo.svg" alt="" />
                 </Link>
-
                 <Link
                   href="https://linkedin.com/in/stevenallenspencer"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex flex-col items-center gap-2 hover:scale-105 transition-transform"
+                  aria-label="LinkedIn"
+                  className="relative h-7 w-7 hover:scale-110 transition-transform"
                 >
-                  <div className="relative w-10 h-10">
-                    <Image className="select-none" fill src="/icons/linkedin-logo.svg" alt="" />
-                  </div>
-                  <span className="text-sm text-gray-700 dark:text-gray-300">LinkedIn</span>
+                  <Image className="select-none" fill src="/icons/linkedin-logo.svg" alt="" />
                 </Link>
               </div>
             </div>
