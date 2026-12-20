@@ -3,7 +3,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Header } from "@/components/Header/Header";
-import { SpaceScene } from "@/components/SpaceScene/SpaceScene";
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -108,7 +107,7 @@ const cardClassName =
 
 const skills = [
   { icon_path: "/icons/react.svg", subscript: "React" },
-  { icon_path: "/icons/nextjs.svg", subscript: "Next.js" },
+  { icon_path: "/icons/nextjs.svg", subscript: "Next.js", invertInDark: true },
   { icon_path: "/icons/tailwind.svg", subscript: "Tailwind" },
   { icon_path: "/icons/typescript.svg", subscript: "TypeScript" },
   { icon_path: "/icons/html.svg", subscript: "HTML" },
@@ -117,24 +116,22 @@ const skills = [
   { icon_path: "/icons/mysql.svg", subscript: "MySQL" },
   { icon_path: "/icons/python.svg", subscript: "Python" },
   { icon_path: "/icons/c_plus_plus.svg", subscript: "C++" },
-  { icon_path: "/icons/unity.svg", subscript: "Unity (C#)" },
+  { icon_path: "/icons/unity.svg", subscript: "Unity (C#)", invertInDark: true },
   { icon_path: "/icons/blender.svg", subscript: "Blender" },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      {/* Background, pinned behind everything. Light: CSS grid, matches the home page.
-          Dark: the space scene (the page text is light-on-dark there, so it reads fine over stars). */}
+      {/* Background, pinned behind everything: a CSS grid, white in light mode and black in dark mode. */}
       <div
-        className="fixed inset-0 -z-10 bg-white dark:hidden [--grid-line:rgba(0,0,0,0.06)]"
+        className="fixed inset-0 -z-10 bg-white dark:bg-black [--grid-line:rgba(0,0,0,0.06)] dark:[--grid-line:rgba(255,255,255,0.05)]"
         style={{
           backgroundImage:
             "linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />
-      <SpaceScene className="-z-10 hidden bg-black dark:block" />
 
       <div className="flex flex-col bg-white dark:bg-transparent transition-colors duration-300">
         {/* Header */}
@@ -182,7 +179,6 @@ export default function AboutPage() {
         {/* About */}
         <section className="w-full px-6 pb-6 md:pb-10">
           <Reveal className={`mx-auto w-full max-w-4xl p-8 sm:p-12 ${panelClassName}`} style={panelGridStyle}>
-            <AmbientGlow className="-bottom-20 -left-16 h-56 w-56" duration="14s" />
 
             <div className="relative flex flex-col gap-5">
               <RevealText as="h2" className="text-3xl font-bold text-gray-900 dark:text-white">{"About"}</RevealText>
@@ -355,7 +351,6 @@ export default function AboutPage() {
         {/* Contact */}
         <section className="w-full px-6 pb-8">
           <Reveal className={`mx-auto w-full max-w-4xl p-6 sm:p-8 text-center ${panelClassName}`} style={panelGridStyle}>
-            <AmbientGlow className="-top-16 -left-20 h-64 w-64" duration="20s" />
 
             <div className="relative flex flex-col items-center gap-3">
               <RevealText as="h2" className="text-2xl font-bold text-gray-900 dark:text-white">{"Contact"}</RevealText>

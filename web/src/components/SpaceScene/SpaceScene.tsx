@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { MotionValue, useMotionValue, useScroll, useSpring } from "motion/react";
 
 // Deterministic PRNG so the star fields look the same on every load.
@@ -159,11 +159,42 @@ function StarCanvas({ progress, sway }: SceneProps) {
   return <canvas ref={canvasRef} aria-hidden className="absolute inset-0 size-full" />;
 }
 
+// Soft colour clouds behind the stars, so the sky reads as deep indigo rather
+// than flat black. Pure CSS: big blurred radial blobs that drift very slowly.
+const NEBULA_CLOUDS = [
+  { pos: "-top-[15%] -left-[10%] h-[60vh] w-[60vw]", color: "rgba(99,102,241,0.38)", duration: "38s" }, // indigo
+  { pos: "top-[30%] -right-[15%] h-[55vh] w-[55vw]", color: "rgba(168,85,247,0.28)", duration: "46s" }, // violet
+  { pos: "-bottom-[20%] left-[15%] h-[55vh] w-[65vw]", color: "rgba(14,165,233,0.26)", duration: "52s" }, // sky blue
+  { pos: "top-[55%] -left-[10%] h-[35vh] w-[35vw]", color: "rgba(236,72,153,0.16)", duration: "60s" }, // rose accent
+];
+
+function Nebula() {
+  return (
+    <>
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#0a1030,#150f3d_45%,#0b1a3f)]" />
+      {NEBULA_CLOUDS.map((cloud) => (
+        <div
+          key={cloud.pos}
+          className={`absolute rounded-full blur-3xl animate-[tupah-blob-float_var(--d)_ease-in-out_infinite] motion-reduce:animate-none ${cloud.pos}`}
+          style={
+            {
+              "--d": cloud.duration,
+              background: `radial-gradient(closest-side, ${cloud.color}, transparent)`,
+            } as CSSProperties
+          }
+        />
+      ))}
+    </>
+  );
+}
+
 // The whole scene: stars on a canvas plus a vignette, pinned to the viewport.
 // It reads page scroll progress and pointer sway itself, so a page only has to
-// drop it in and use className for stacking, visibility and the base colour
-// (e.g. "-z-10 hidden bg-black dark:block" to show it in dark mode only).
-export function SpaceScene({ className = "" }: { className?: string }) {
+// drop it in and use className for stacking and visibility (e.g.
+// "-z-10 hidden dark:block" to show it in dark mode only). Pass `nebula` to
+// paint its own indigo sky and colour clouds; without it the scene is
+// transparent stars over whatever the page puts behind it.
+export function SpaceScene({ className = "", nebula = false }: { className?: string; nebula?: boolean }) {
   // Whole-page progress drives the scene; one spring smooths every layer.
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 30, mass: 0.4 });
@@ -183,9 +214,16 @@ export function SpaceScene({ className = "" }: { className?: string }) {
 
   return (
     <div aria-hidden className={`pointer-events-none fixed inset-0 overflow-hidden ${className}`}>
+      {nebula && <Nebula />}
       <StarCanvas progress={progress} sway={sway} />
-      {/* vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.55))]" />
+      {/* vignette: lighter with the nebula so the edges don't go black */}
+      <div
+        className={`absolute inset-0 ${
+          nebula
+            ? "bg-[radial-gradient(ellipse_at_center,transparent_60%,rgba(5,8,25,0.4))]"
+            : "bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.55))]"
+        }`}
+      />
     </div>
   );
 }
