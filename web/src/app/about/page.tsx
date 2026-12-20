@@ -100,7 +100,7 @@ const panelGridStyle: React.CSSProperties = {
 };
 
 const panelClassName =
-  "relative overflow-hidden rounded-3xl border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-white/[0.03] [--panel-grid-line:rgba(18,114,204,0.08)] dark:[--panel-grid-line:rgba(147,121,204,0.1)]";
+  "relative overflow-clip rounded-3xl border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-white/[0.03] [--panel-grid-line:rgba(18,114,204,0.08)] dark:[--panel-grid-line:rgba(147,121,204,0.1)]";
 
 const cardClassName =
   "rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-black/20 transition-colors hover:border-[#1272CC]/50 dark:hover:border-[#9379cc]/50";
@@ -141,7 +141,7 @@ export default function AboutPage() {
 
         {/* Hero: city backdrop, text over a dark gradient so it stays readable in both themes */}
         <section className="w-full px-6 py-16 md:py-24">
-          <Reveal className="relative mx-auto h-[28rem] w-full max-w-[90rem] overflow-hidden rounded-3xl border border-black/10 dark:border-white/10 md:h-[36rem]">
+          <Reveal className="relative mx-auto h-[28rem] w-full max-w-[90rem] overflow-clip rounded-3xl border border-black/10 dark:border-white/10 md:h-[36rem]">
             <Image
               src="/pictures/retro-anime-city.webp"
               alt=""
